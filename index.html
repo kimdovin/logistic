@@ -235,6 +235,17 @@ footer .links span{color:#6f8399}
 /* 관세청 데이터: 밝은 바탕 */
 #data{background:#e6ebf1;color:var(--ink)}#data .api div{border-bottom-color:#cfd7e1!important}#data h2{color:var(--ink)}#data .kicker{color:var(--navy-2)}#data .sub{color:var(--sub)}#data .api div{border-bottom-color:var(--line)}#data .api b{color:var(--ink)}#data .api span{color:var(--sub)}#data::before{border-color:rgba(242,183,5,.45)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* 곧 출시 안내 */
+.soon{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(15,42,67,.55);padding:20px}
+.soon.on{display:flex}
+.soon .box{background:#fff;border-radius:20px;max-width:380px;width:100%;padding:30px 26px 24px;text-align:center;box-shadow:0 30px 80px rgba(15,42,67,.35)}
+.soon .tag{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:800;font-size:13px;padding:6px 12px;border-radius:99px}
+.soon h3{margin:14px 0 8px;font-size:22px;color:var(--navy)}
+.soon p{margin:0;color:#5b6676;font-size:15px;line-height:1.6}
+.soon .acts{display:flex;gap:8px;margin-top:22px}
+.soon .acts a,.soon .acts button{flex:1;height:46px;border-radius:12px;font-weight:800;font-size:15px;display:grid;place-items:center;text-decoration:none;cursor:pointer;border:0}
+.soon .acts a{background:var(--navy);color:#fff}.soon .acts button{background:var(--navy-soft);color:var(--navy)}
 </style>
 </head>
 <body>
@@ -443,5 +454,20 @@ footer .links span{color:#6f8399}
     <p class="links"><a href="https://unipass.customs.go.kr" target="_blank" rel="noopener">데이터 출처: 관세청 UNI-PASS</a><span>·</span><a href="privacy.html">개인정보처리방침</a><span>·</span><a href="mailto:kimdovin0218@gmail.com">문의 kimdovin0218@gmail.com</a><span>·</span><span>© 2026 도빈</span></p>
   </div>
 </footer>
+<div class="soon" id="soon" role="dialog" aria-modal="true" aria-labelledby="soonT">
+  <div class="box">
+    <span class="tag">곧 출시</span>
+    <h3 id="soonT">안드로이드 앱은 개발 중이에요</h3>
+    <p>지금 구글 플레이 출시를 준비하고 있어요.<br>그동안 웹에서 조회와 세금 계산을 먼저 써 보세요.</p>
+    <div class="acts"><a href="app/">웹에서 바로 쓰기</a><button type="button" id="soonClose">닫기</button></div>
+  </div>
+</div>
+<script>
+(()=>{const m=document.getElementById("soon");
+document.querySelectorAll('a[href*="play.google.com"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();m.classList.add("on")}));
+document.getElementById("soonClose").onclick=()=>m.classList.remove("on");
+m.onclick=e=>{if(e.target===m)m.classList.remove("on")};
+addEventListener("keydown",e=>{if(e.key==="Escape")m.classList.remove("on")})})();
+</script>
 </body>
 </html>
